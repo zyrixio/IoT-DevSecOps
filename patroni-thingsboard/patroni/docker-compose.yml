@@ -1,0 +1,39 @@
+services:
+  etcd:
+    image: gcr.io/etcd-development/etcd:v3.5.21
+    network_mode: host
+    restart: unless-stopped
+    command:
+      - /usr/local/bin/etcd
+      - --name=${NODE_NAME}
+      - --data-dir=/etcd-data
+      - --initial-advertise-peer-urls=http://${NODE_IP}:2380
+      - --listen-peer-urls=http://0.0.0.0:2380
+      - --advertise-client-urls=http://${NODE_IP}:2379
+      - --listen-client-urls=http://0.0.0.0:2379
+      - --initial-cluster=tb1=http://192.168.35.10:2380,tb2=http://192.168.35.11:2380,mender=http://192.168.35.13:2380
+      - --initial-cluster-state=new
+      - --initial-cluster-token=tb-etcd
+    volumes:
+      - etcd-data:/etcd-data
+
+  patroni:
+    build: .
+    network_mode: host
+    restart: unless-stopped
+    depends_on:
+      - etcd
+    environment:
+      PATRONI_NAME: ${NODE_NAME}
+      PATRONI_RESTAPI_CONNECT_ADDRESS: ${NODE_IP}:8008
+      PATRONI_POSTGRESQL_CONNECT_ADDRESS: ${NODE_IP}:5434
+      PATRONI_SUPERUSER_USERNAME: postgres
+      PATRONI_SUPERUSER_PASSWORD: ${PG_SUPERUSER_PASSWORD}
+      PATRONI_REPLICATION_USERNAME: replicator
+      PATRONI_REPLICATION_PASSWORD: ${PG_REPL_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql
+
+volumes:
+  etcd-data:
+  pgdata:

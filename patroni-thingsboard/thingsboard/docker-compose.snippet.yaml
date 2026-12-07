@@ -1,0 +1,6 @@
+# Service ThingsBoard (mytb): hanya datasource yang berubah.
+# Port 5434 = PostgreSQL di cluster Patroni (5432 = postgres baseline, tidak dipakai).
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://192.168.35.10:5434,192.168.35.11:5434,192.168.35.13:5434/thingsboard?targetServerType=primary&connectTimeout=5&tcpKeepAlive=true
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: ${PG_SUPERUSER_PASSWORD}   # isi di .env
