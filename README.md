@@ -14,6 +14,10 @@ langkah, dan hasilnya.
 | `device-simulator` | Simulator perangkat |
 | `mender` | Percobaan Mender (OTA) |
 | `Documentation` | Dokumentasi umum (backup, dll.) |
+| `yugabyte-thingsboard` | Thingsboard dengan YugabyteDB 
+| `patroni-thingsboard` | Thingsboard dengan Patroni |
+
+
 
 > Tambahkan baris baru setiap ada folder baru.
 
