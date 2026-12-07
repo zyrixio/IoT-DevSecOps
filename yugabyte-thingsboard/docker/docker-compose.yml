@@ -1,0 +1,19 @@
+services:
+  yugabyte:
+    image: yugabytedb/yugabyte:${YB_VERSION:-2026.1.3.2-b1}
+    container_name: yugabyte
+    network_mode: host
+    restart: "no"
+    stop_grace_period: 60s
+    volumes:
+      - ${YB_DATA_DIR:-./yb-data}:/home/yugabyte/yb_data
+    command: >
+      bin/yugabyted start
+      --background=false
+      --base_dir=/home/yugabyte/yb_data
+      --advertise_address=${NODE_IP}
+      --cloud_location=onprem.dc1.${RACK}
+      --fault_tolerance=zone
+      --callhome=false
+      ${YB_JOIN_FLAG:-}
+      --master_flags=tablet_replicas_per_gib_limit=100000

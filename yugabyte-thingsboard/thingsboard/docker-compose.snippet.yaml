@@ -1,0 +1,5 @@
+# Bagian service ThingsBoard (mytb): hanya datasource yang berubah
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://192.168.35.10:5433,192.168.35.11:5433,192.168.35.13:5433/thingsboard?loadBalanceHosts=true&connectTimeout=5&tcpKeepAlive=true
+      SPRING_DATASOURCE_USERNAME: yugabyte
+      SPRING_DATASOURCE_PASSWORD: ${YB_PASSWORD}   # isi di .env, jangan di-commit
