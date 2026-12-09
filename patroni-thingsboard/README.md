@@ -49,6 +49,8 @@ sudo docker compose up -d --build
 - Dengan retry queue 60, tidak ada data hilang saat node Leader mati.
 - Saat failover, Leader lama sempat read-only dan failover berjalan lama
   (durasi bergantung pada `ttl`, `loop_wait`, `retry_timeout`; cara mengukurnya di `results/`).
+  - Replikasi asynchronous bisa kehilangan transaksi yang belum sampai ke replica;
+  `synchronous_mode` bisa mengurangi ini, dengan biaya latensi tulis (lihat `results/`).
 - Kafka sebagai message queue (rekomendasi, belum diuji): lihat kesimpulan di `results/`.
 
 ## Keamanan
