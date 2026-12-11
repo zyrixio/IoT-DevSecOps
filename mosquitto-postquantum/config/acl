@@ -1,0 +1,3 @@
+# Default ketat: tiap identitas (CN sertifikat) hanya boleh membaca dan
+# menulis di plant/<CN>/#. Variasi lain ada di docs/acl.md
+pattern readwrite plant/%u/#

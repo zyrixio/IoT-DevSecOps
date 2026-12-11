@@ -1,0 +1,16 @@
+services:
+  mqtt-pqc:
+    build: .
+    image: mqtt-pqc
+    container_name: mqtt-pqc
+    restart: always
+    ports:
+      - "8883:8883"   # hanya TLS; port 1883 sengaja tidak dibuka
+    volumes:
+      - ./config/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./config/acl:/mosquitto/config/acl:ro
+      - ./certs:/mosquitto/certs:ro      # ca.crt, server.crt, server.key
+      - mqtt-data:/mosquitto/data
+
+volumes:
+  mqtt-data:

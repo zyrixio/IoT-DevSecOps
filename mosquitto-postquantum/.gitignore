@@ -1,0 +1,8 @@
+*.key
+*.csr
+*.srl
+.pki-ext.*
+ca-private/
+clients/
+certs/*
+!certs/.gitkeep
